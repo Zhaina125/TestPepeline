@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Репоны көшіру
+        uses: actions/checkout@v3
+
+      - name: Java орнату
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Қолданбаны құру
+        run: mvn -B package --file pom.xml
+
+      - name: Бірлік тесттерді орындау
+        run: mvn test
+
+      - name: Интеграциялық тесттерді орындау
+        run: mvn verify
